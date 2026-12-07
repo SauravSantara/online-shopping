@@ -312,27 +312,31 @@ online-shopping/
 
 Screenshots below demonstrate the existing application running locally.
 
-> **TODO: Add genuine screenshots after running the application.** Save them under `docs/screenshots/` and update the image paths below.
+### 1. Registration and login
 
-### 1. Home page and product catalogue
+![Registration profile](docs/screenshots/registration_profile.png)
+![Registration address](docs/screenshots/registration_address.png)
+![Registration confirmation](docs/screenshots/registration_confirmation.png)
+![Login page](docs/screenshots/login-page.png)
+
+### 2. Home page and product catalogue
 
 ![Home page](docs/screenshots/home-page.png)
+![Product catalogue](docs/screenshots/view_all_products.png)
 
-### 2. Product details
+### 3. Product details
 
 ![Product details](docs/screenshots/product-details.png)
 
-### 3. Shopping cart
+### 4. Shopping cart
 
 ![Shopping cart](docs/screenshots/shopping-cart.png)
 
-### 4. Checkout workflow
+### 5. Checkout workflow
 
-![Checkout](docs/screenshots/checkout.png)
-
-### 5. Product administration
-
-![Product administration](docs/screenshots/product-administration.png)
+![Delivery address](docs/screenshots/delivery_address.png)
+![Payment](docs/screenshots/payment.png)
+![Order](docs/screenshots/order.png)
 
 ## Getting Started
 
@@ -342,10 +346,8 @@ The following tools are required to build and run the existing implementation:
 
 - JDK 11
 - Apache Maven
-- A Java EE 8 / Servlet-compatible application server
-- H2 database
-
-**TODO: Confirm the exact JDK, Maven and application-server versions used for your successful local run.**
+- A Java EE 8 / Servlet-compatible application server. **Example:** Tomcat 9
+- H2 database **Version**: 1.4.197
 
 ### 1. Clone the repository
 
@@ -394,18 +396,40 @@ jdbc.password=
 
 The configured URL uses H2's TCP connection mode. The database service and the expected schema/data must be available before the application can use it.
 
-**TODO: Document the exact database startup procedure, schema initialisation and sample-data setup.**
-
 ### 5. Deploy and run
 
 Deploy the generated WAR to a compatible Java EE / Servlet application server.
 
-**TODO: Add the exact application-server name and version, deployment instructions, application URL and any additional configuration required.**
+Preferably Tomcat 9.
+Check!
+```
+localhost:8080
+```
 
-For example, after deployment, document the URL used to access the application:
+### 6. Start H2 database
+**Version**: 1.4.197
 
+Go to, 
+```
+localhost:8082
+```
+
+and use credentials mentioned at 
+```
+shoppingbackend/src/main/resources/connection.properties
+```
+
+Tables will be automatically CREATED!
+
+To INSERT test records, refer
+```
+shoppingbackend/H2-DatabaseQueries.sql
+```
+
+### 7. Launch Application
+URL used to access the application:
 ```text
-http://localhost:<port>/<context-path>
+http://localhost:8080/onlineshopping
 ```
 
 ---
@@ -508,5 +532,5 @@ This project is also an opportunity to explore and demonstrate practical softwar
 
 ## License
 
-**TODO: Specify the license for this repository, if one is intended.**
+**N/A**
 
