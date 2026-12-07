@@ -396,35 +396,61 @@ jdbc.password=
 
 The configured URL uses H2's TCP connection mode. The database service and the expected schema/data must be available before the application can use it.
 
-### 5. Deploy and run
-
-Deploy the generated WAR to a compatible Java EE / Servlet application server.
-
-Preferably Tomcat 9.
-Check!
-```
-localhost:8080
-```
-
-### 6. Start H2 database
+### 5. Start H2 database
 **Version**: 1.4.197
 
-Go to, 
+Start H2 TCP Server by executing the **h2-1.4.197.jar** file at 
+```
+C:\Users\<user>\.m2\repository\com\h2database\h2\1.4.197
+```
+
+Start the H2 Web Console through
 ```
 localhost:8082
 ```
 
-and use credentials mentioned at 
+**Note**: This project uses the default H2 TCP port, 9092. The H2 Web Console uses 8082!
+
+Use credentials mentioned at
 ```
 shoppingbackend/src/main/resources/connection.properties
 ```
 
-Tables will be automatically CREATED!
+Hibernate is configured with:
+```
+hibernate.hbm2ddl.auto=update
+```
 
-To INSERT test records, refer
+When the application starts, Hibernate creates or updates the database schema.
+
+To populate the application with sample data, refer to:
 ```
 shoppingbackend/H2-DatabaseQueries.sql
 ```
+
+**Important**: Do not run the entire script. Review the SQL statements. Only the INSERT statements will be required at most.
+
+### 6. Deploy and run
+
+Deploy the generated WAR to a compatible Java EE / Servlet application server.
+
+Preferably Tomcat 9.
+
+Copy the generated onlineshopping.war file from
+```
+onlineshopping/target/onlineshopping.war
+```
+to 
+```
+.\apache-tomcat-9.0.124\webapps
+```
+
+Then launch Tomcat by executing **startup.bat** at 
+```
+.\apache-tomcat-9.0.124\bin
+```
+
+Check the logs in Tomcat terminal!
 
 ### 7. Launch Application
 URL used to access the application:

@@ -122,7 +122,7 @@ VALUES ('Black', 'Star', 'SUPPLIER', true, '$2y$12$ObgcHIT8EspVtBxi6Gvha.B15XS.H
 
 -- adding a supplier correspondece address
 INSERT INTO address( user_id, address_line_one, address_line_two, city, state, country, postal_code) 
-VALUES (2, '102 Sabarmati Society, Mahatma Gandhi Road', 'Near Salt Lake, Gandhi Nagar', 'Ahmedabad', 'Gujarat', 'India', '111111' );
+VALUES (3, '102 Sabarmati Society, Mahatma Gandhi Road', 'Near Salt Lake, Gandhi Nagar', 'Ahmedabad', 'Gujarat', 'India', '111111' );
 
 -- adding five products
 INSERT INTO product (code, name, brand, description, unit_price, quantity, is_active, category_id, supplier_id, purchases, views)
@@ -137,4 +137,4 @@ INSERT INTO product (code, name, brand, description, unit_price, quantity, is_ac
 VALUES ('PRDABCXYZDEFX', 'Dell Latitude E6510', 'dell', 'This is one of the best laptop series from dell that can be used!', 48000, 5, true, 1, 3, 0, 0 );
 
 -- adding a cart for testing 
-INSERT INTO cart (user_id, grand_total, cart_lines) VALUES (4, 0, 0);
+INSERT INTO cart (user_id, grand_total, cart_lines) VALUES (2, 0, 0);
